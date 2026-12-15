@@ -36,3 +36,4 @@ let frame;function update(){cancelAnimationFrame(frame);frame=requestAnimationFr
 addEventListener('scroll',update,{passive:true});addEventListener('resize',()=>{fit();update()});
 addEventListener('pointermove',e=>{if(!reduce.matches&&e.pointerType==='mouse'&&scrollY<innerHeight)art.style.setProperty('--x',((e.clientX/innerWidth-.5)*22)+'px')});
 fit();paint();document.fonts.ready.then(()=>{fit();paint()});
+new IntersectionObserver(([entry])=>entry.target.classList.toggle('offscreen',!entry.isIntersecting)).observe(document.querySelector('.hero'));

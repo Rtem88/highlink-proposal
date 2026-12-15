@@ -45,3 +45,22 @@ nav{align-items:flex-start}footer .brand img{width:clamp(96px,9vw,155px)}
 .portrait{filter:grayscale(1)}.inverse{filter:grayscale(1) invert(1) brightness(1.25)}
 article div{background:#eee}article img{filter:grayscale(1) contrast(1.04);mix-blend-mode:normal}article:nth-child(4) img{object-position:48% center}article:nth-child(6) img{object-position:57% center}article:nth-child(7) img{object-position:37% center}article:nth-child(9) img{object-position:61% center}
 @media(max-width:800px){.hero{--size:min(105vw,68svh)}nav .brand img{width:58px}footer{font-size:13px;gap:2vw}footer .brand img{width:88px}}
+
+/* Keep the portrait and its inverted type cutout in the same coordinate system. */
+@property --sway-x { syntax: "<length>"; inherits: true; initial-value: 0px; }
+@property --sway-y { syntax: "<length>"; inherits: true; initial-value: 0px; }
+.hero {
+  --offset-portrait: calc(50% + var(--x) + var(--sway-x)) calc(100% + var(--y) + var(--size)*.27 + var(--sway-y));
+}
+@keyframes sway {
+  from { --sway-x: calc(var(--size)*-.048); }
+  to   { --sway-x: calc(var(--size)*.048); }
+}
+@keyframes bob {
+  from { --sway-y: calc(var(--size)*-.014); }
+  to   { --sway-y: calc(var(--size)*.009); }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .hero { animation: sway 2.65s ease-in-out -1.32s infinite alternate, bob 1.325s ease-in-out infinite alternate; }
+  .hero.offscreen { animation-play-state: paused; }
+}
